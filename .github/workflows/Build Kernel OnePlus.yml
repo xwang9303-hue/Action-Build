@@ -713,6 +713,12 @@ jobs:
           KSU_DIR=$(dirname "$(realpath "$DRV/kernelsu")")
           echo "KSU_DIR=$KSU_DIR" >> "$GITHUB_ENV"
           cd "$KSU_DIR"
+          if [ ! -f kernel/kbuild-config/version.mk ]; then
+            echo "version.mk not found (SukiSU-Nova new layout) - skipping version string patch"
+            echo "KSUVER=35000" >> "$GITHUB_ENV"
+            exit 0
+          fi
+
 
           # 如果指定了手动 hash，就切换到该提交
           if [[ -n "$MANUAL_HASH" ]]; then
